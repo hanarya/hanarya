@@ -1,0 +1,1185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>a little place for you, Radcliffe Evan.</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Caveat:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-night: #0d1018;
+      --bg-card: #161b28;
+      --paper-cream: #fbf6ee;
+      --paper-ink: #2b241f;
+      --amber-glow: #f5b971;
+      --rose-warm: #e68a8c;
+      --sage-soft: #9bb89d;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 18% 12%, rgba(245, 185, 113, 0.10), transparent 38%),
+        radial-gradient(circle at 84% 28%, rgba(230, 138, 140, 0.08), transparent 42%),
+        radial-gradient(circle at 50% 88%, rgba(120, 146, 196, 0.09), transparent 45%),
+        linear-gradient(180deg, #0b0e15 0%, #111623 52%, #0c0f17 100%);
+      color: #f3ece1;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    .font-serif-editorial {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    .font-handwriting {
+      font-family: 'Caveat', cursive;
+    }
+
+    .starfield {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .star {
+      position: absolute;
+      border-radius: 9999px;
+      background: #fff6e5;
+      opacity: 0.4;
+      animation: twinkle var(--dur, 4s) ease-in-out infinite alternate;
+    }
+
+    @keyframes twinkle {
+      0% { opacity: 0.12; transform: scale(0.85); }
+      100% { opacity: 0.72; transform: scale(1.25); }
+    }
+
+    .polaroid-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 0.55rem;
+    }
+
+    @media (min-width: 640px) {
+      .polaroid-grid {
+        gap: 0.85rem;
+      }
+    }
+
+    .polaroid-card {
+      background: #fcf8f2;
+      color: #2b241f;
+      padding: 6px 6px 14px 6px;
+      border-radius: 4px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.42);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+      cursor: pointer;
+      position: relative;
+      user-select: none;
+    }
+
+    @media (min-width: 640px) {
+      .polaroid-card {
+        padding: 9px 9px 22px 9px;
+      }
+    }
+
+    .polaroid-card:hover {
+      transform: translateY(-4px) scale(1.03);
+      box-shadow: 0 16px 32px rgba(245, 185, 113, 0.18);
+      z-index: 5;
+    }
+
+    .polaroid-card.collected {
+      box-shadow: 0 10px 24px rgba(245, 185, 113, 0.22), 0 0 0 1.5px rgba(245, 185, 113, 0.7);
+    }
+
+    .polaroid-photo {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 3px;
+      overflow: hidden;
+      background: #1d2333;
+      position: relative;
+    }
+
+    .polaroid-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .polaroid-photo svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .polaroid-badge {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      width: 16px;
+      height: 16px;
+      border-radius: 9999px;
+      background: rgba(251, 246, 238, 0.92);
+      color: #b45309;
+      font-size: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
+      opacity: 0;
+      transform: scale(0.7);
+      transition: all 0.25s ease;
+    }
+
+    .polaroid-card.collected .polaroid-badge {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .corner-bouquet {
+      position: fixed;
+      right: 14px;
+      bottom: 14px;
+      z-index: 40;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: rgba(20, 25, 38, 0.88);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(245, 185, 113, 0.28);
+      border-radius: 20px;
+      padding: 8px 10px 7px;
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.55);
+      cursor: pointer;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .corner-bouquet:hover {
+      transform: translateY(-3px) scale(1.03);
+      border-color: rgba(245, 185, 113, 0.6);
+      box-shadow: 0 20px 42px rgba(245, 185, 113, 0.16);
+    }
+
+    @keyframes bouquetPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+    }
+
+    .bouquet-pop {
+      animation: bouquetPulse 0.45s ease;
+    }
+
+    .envelope-card {
+      perspective: 1100px;
+      cursor: pointer;
+    }
+
+    .envelope-body {
+      position: relative;
+      height: 176px;
+      border-radius: 14px;
+      background: linear-gradient(155deg, #27222b 0%, #1c1922 100%);
+      border: 1px solid rgba(245, 185, 113, 0.22);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+
+    .envelope-card:hover .envelope-body {
+      transform: translateY(-4px);
+      border-color: rgba(245, 185, 113, 0.48);
+      box-shadow: 0 20px 38px rgba(245, 185, 113, 0.12);
+    }
+
+    .envelope-letter-peek {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 14px;
+      height: 122px;
+      background: var(--paper-cream);
+      color: var(--paper-ink);
+      border-radius: 8px;
+      padding: 12px 14px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+      transform: translateY(18px);
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 2;
+    }
+
+    .envelope-card:hover .envelope-letter-peek,
+    .envelope-card.is-opening .envelope-letter-peek {
+      transform: translateY(-18px);
+    }
+
+    .envelope-pocket {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+      background:
+        linear-gradient(135deg, rgba(44, 38, 49, 0.96) 0%, rgba(30, 26, 35, 0.98) 100%);
+      clip-path: polygon(0 38%, 50% 72%, 100% 38%, 100% 100%, 0 100%);
+      border-top: 1px solid rgba(245, 185, 113, 0.25);
+    }
+
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 58%;
+      z-index: 4;
+      pointer-events: none;
+      background: linear-gradient(180deg, #352e3c 0%, #26212c 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top center;
+      transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+      border-bottom: 1px solid rgba(245, 185, 113, 0.3);
+    }
+
+    .envelope-card:hover .envelope-flap,
+    .envelope-card.is-opening .envelope-flap {
+      transform: rotateX(165deg);
+      z-index: 1;
+    }
+
+    .wax-seal {
+      position: absolute;
+      left: 50%;
+      top: 52%;
+      transform: translate(-50%, -50%);
+      z-index: 5;
+      width: 38px;
+      height: 38px;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 32% 30%, #d96b70, #8f2d34);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45), inset 0 1px 2px rgba(255, 255, 255, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fde8e8;
+      font-size: 14px;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .envelope-card:hover .wax-seal,
+    .envelope-card.is-opening .wax-seal {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.75);
+    }
+
+    .secret-envelope .envelope-body {
+      background: linear-gradient(155deg, #2b1d28 0%, #19131d 100%);
+      border-color: rgba(230, 138, 140, 0.35);
+    }
+
+    .secret-envelope .envelope-pocket {
+      background: linear-gradient(135deg, rgba(52, 33, 47, 0.97) 0%, rgba(33, 21, 31, 0.99) 100%);
+    }
+
+    .secret-envelope .envelope-flap {
+      background: linear-gradient(180deg, #43283c 0%, #2d1b28 100%);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(7, 9, 14, 0.78);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s ease;
+    }
+
+    .modal-backdrop.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-panel {
+      transform: translateY(14px) scale(0.97);
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .modal-backdrop.active .modal-panel {
+      transform: translateY(0) scale(1);
+    }
+
+    .paper-sheet {
+      background:
+        radial-gradient(circle at top right, rgba(245, 185, 113, 0.12), transparent 35%),
+        var(--paper-cream);
+      color: var(--paper-ink);
+      border-radius: 16px;
+      box-shadow: 0 28px 65px rgba(0, 0, 0, 0.65);
+      border: 1px solid rgba(180, 145, 105, 0.35);
+    }
+
+    .paper-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .paper-scroll::-webkit-scrollbar-thumb {
+      background: rgba(130, 105, 82, 0.35);
+      border-radius: 9999px;
+    }
+
+    @keyframes stemSway {
+      0%, 100% { transform: rotate(-1.5deg); }
+      50% { transform: rotate(1.5deg); }
+    }
+
+    .single-stem-anim {
+      transform-origin: 50% 95%;
+      animation: stemSway 3.2s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body>
+  <div class="starfield" id="starfield"></div>
+
+  <audio id="audioTrack1" src="musik1.mp3" loop preload="auto"></audio>
+  <audio id="audioTrack2" src="musik2.mp3" loop preload="auto"></audio>
+
+  <main class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 pt-12 pb-32">
+    <header class="text-center max-w-2xl mx-auto mb-12">
+      <h1 class="font-serif-editorial text-4xl sm:text-5xl md:text-[54px] font-semibold leading-[1.12] text-[#fbf4e9] tracking-tight">
+        a little place for you, <span class="italic text-[#f5b971]">Radcliffe Evan.</span>
+      </h1>
+      <p class="mt-4 text-sm sm:text-base text-[#cfc6b8] leading-relaxed max-w-lg mx-auto">
+        well, since i can't always be right beside you, i made you a little place to visit whenever you miss me.
+      </p>
+    </header>
+
+    <section class="mb-16">
+      <div class="text-center mb-6">
+        <p class="text-[11px] uppercase tracking-[0.22em] text-[#f5b971]/80 mb-1.5">little snapshots & blooms</p>
+        <h2 class="font-serif-editorial text-2xl sm:text-3xl text-[#fbf4e9]">
+          10 reasons i love about u
+        </h2>
+        <p class="text-xs sm:text-sm text-[#b9b0a2] mt-1">
+          tap each polaroid to pick a flower for your bouquet
+        </p>
+      </div>
+
+      <div class="polaroid-grid" id="polaroidGrid"></div>
+    </section>
+
+    <section class="mb-14">
+      <div class="text-center mb-7">
+        <p class="text-[11px] uppercase tracking-[0.22em] text-[#f5b971]/80 mb-1.5">letters for midnight</p>
+        <h2 class="font-serif-editorial text-2xl sm:text-3xl text-[#fbf4e9]">
+          open when...
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6">
+        <div class="envelope-card" onclick="openLetterModal('longDay', this)">
+          <div class="envelope-body">
+            <div class="envelope-letter-peek">
+              <p class="font-handwriting text-lg text-[#7c583a] leading-none">hi, Radcliffe Evan.</p>
+              <p class="text-[11px] text-[#5e5044] mt-1.5 line-clamp-3">
+                how was your day? i hope you got through it alright. jangan terlalu sibuk ngurus semuanya sampai lupa istirahat...
+              </p>
+            </div>
+            <div class="envelope-pocket"></div>
+            <div class="envelope-flap"></div>
+            <div class="wax-seal">✦</div>
+            <div class="absolute bottom-3 left-4 right-4 z-10 flex items-end justify-between pointer-events-none">
+              <div>
+                <span class="text-[10px] uppercase tracking-widest text-[#f5b971]/75 block">envelope 01</span>
+                <h3 class="font-serif-editorial text-lg sm:text-xl text-[#fbf4e9] leading-tight">
+                  open when you had a long day
+                </h3>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="envelope-card" onclick="openLetterModal('whyLove', this)">
+          <div class="envelope-body">
+            <div class="envelope-letter-peek">
+              <p class="font-handwriting text-lg text-[#7c583a] leading-none">hi, Radcliffe Evan.</p>
+              <p class="text-[11px] text-[#5e5044] mt-1.5 line-clamp-3">
+                kamu mau tau gaa whyy i love you? humm, kayaknya selama ini kurang keliatan ga sih aku cinta kamu HAHAHA...
+              </p>
+            </div>
+            <div class="envelope-pocket"></div>
+            <div class="envelope-flap"></div>
+            <div class="wax-seal">♡</div>
+            <div class="absolute bottom-3 left-4 right-4 z-10 flex items-end justify-between pointer-events-none">
+              <div>
+                <span class="text-[10px] uppercase tracking-widest text-[#f5b971]/75 block">envelope 02</span>
+                <h3 class="font-serif-editorial text-lg sm:text-xl text-[#fbf4e9] leading-tight">
+                  open when you want to know why i love you
+                </h3>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="envelope-card" onclick="openLetterModal('cantSleep', this)">
+          <div class="envelope-body">
+            <div class="envelope-letter-peek">
+              <p class="font-handwriting text-lg text-[#7c583a] leading-none">hi, Radcliffe Evan.</p>
+              <p class="text-[11px] text-[#5e5044] mt-1.5 line-clamp-3">
+                masih bangun aja nih kamu? it's late lho... jam segini tuh harusnya kamu udah tidur, bukan malah sibuk menatap langit-langit...
+              </p>
+            </div>
+            <div class="envelope-pocket"></div>
+            <div class="envelope-flap"></div>
+            <div class="wax-seal">☾</div>
+            <div class="absolute bottom-3 left-4 right-4 z-10 flex items-end justify-between pointer-events-none">
+              <div>
+                <span class="text-[10px] uppercase tracking-widest text-[#f5b971]/75 block">envelope 03</span>
+                <h3 class="font-serif-editorial text-lg sm:text-xl text-[#fbf4e9] leading-tight">
+                  open when you can't sleep
+                </h3>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="envelope-card" onclick="openLetterModal('unappreciated', this)">
+          <div class="envelope-body">
+            <div class="envelope-letter-peek">
+              <p class="font-handwriting text-lg text-[#7c583a] leading-none">hi, Radcliffe Evan.</p>
+              <p class="text-[11px] text-[#5e5044] mt-1.5 line-clamp-3">
+                hoi sini dulu, duduk (mayah n murka) siapa nih yang bikin kamu merasa kurang dihargai?...
+              </p>
+            </div>
+            <div class="envelope-pocket"></div>
+            <div class="envelope-flap"></div>
+            <div class="wax-seal">❀</div>
+            <div class="absolute bottom-3 left-4 right-4 z-10 flex items-end justify-between pointer-events-none">
+              <div>
+                <span class="text-[10px] uppercase tracking-widest text-[#f5b971]/75 block">envelope 04</span>
+                <h3 class="font-serif-editorial text-lg sm:text-xl text-[#fbf4e9] leading-tight">
+                  open when you feel unappreciated
+                </h3>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="max-w-xl mx-auto">
+      <div class="envelope-card secret-envelope" onclick="openSecretModal(this)">
+        <div class="envelope-body">
+          <div class="envelope-letter-peek">
+            <p class="font-handwriting text-lg text-[#7c3f4d] leading-none">Dear, Radcliffe Evan.</p>
+            <p class="text-[11px] text-[#5e5044] mt-1.5">
+              locked with a little secret between us...
+            </p>
+          </div>
+          <div class="envelope-pocket"></div>
+          <div class="envelope-flap"></div>
+          <div class="wax-seal">🔒</div>
+          <div class="absolute bottom-3.5 left-5 right-5 z-10 flex items-end justify-between pointer-events-none">
+            <div>
+              <span class="text-[10px] uppercase tracking-widest text-[#e68a8c] block">secret envelope</span>
+              <h3 class="font-serif-editorial text-xl sm:text-2xl text-[#fbf4e9] leading-tight">
+                (things i haven't said)
+              </h3>
+            </div>
+            <span class="text-[11px] text-[#e68a8c]/85 font-medium" id="secretStatusTag">locked</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <button
+    type="button"
+    id="cornerBouquetBtn"
+    class="corner-bouquet"
+    onclick="openBouquetModal()"
+    aria-label="Collected flower bouquet"
+  >
+    <div class="w-16 h-20 sm:w-20 sm:h-24 flex items-center justify-center">
+      <svg id="cornerBouquetSvg" viewBox="0 0 220 250" class="w-full h-full overflow-visible"></svg>
+    </div>
+    <span id="bouquetCounter" class="text-[11px] font-medium tracking-wide text-[#f5b971] mt-0.5">
+      0 / 10
+    </span>
+  </button>
+
+  <div id="singleFlowerModal" class="modal-backdrop" onclick="closeSingleFlowerModal()">
+    <div class="modal-panel paper-sheet max-w-sm w-full p-6 sm:p-7 text-center relative">
+      <span id="singleFlowerBadge" class="inline-block text-[11px] uppercase tracking-[0.2em] text-[#9b6b43] font-semibold">
+        reason #01
+      </span>
+      <div class="my-4 mx-auto w-40 h-48 flex items-center justify-center">
+        <svg id="singleStemSvg" viewBox="0 0 160 220" class="w-full h-full single-stem-anim overflow-visible"></svg>
+      </div>
+      <p id="singleFlowerName" class="font-handwriting text-xl text-[#8d5b4c] mb-1"></p>
+      <p id="singleReasonText" class="font-serif-editorial text-xl sm:text-2xl text-[#2b241f] leading-snug"></p>
+    </div>
+  </div>
+
+  <div id="bouquetModal" class="modal-backdrop" onclick="closeBouquetModal()">
+    <div class="modal-panel paper-sheet max-w-md w-full p-6 sm:p-8 text-center relative max-h-[90vh] overflow-y-auto paper-scroll">
+      <p id="bouquetModalSubtitle" class="text-[11px] uppercase tracking-[0.22em] text-[#9b6b43] font-semibold">
+        your bouquet • 10 / 10 blooms
+      </p>
+      <h3 class="font-serif-editorial text-2xl sm:text-3xl text-[#2b241f] mt-1">
+        for you, Radcliffe Evan
+      </h3>
+
+      <div class="my-3 mx-auto w-60 h-64 sm:w-64 sm:h-72 flex items-center justify-center">
+        <svg id="fullBouquetSvg" viewBox="0 0 220 250" class="w-full h-full overflow-visible"></svg>
+      </div>
+
+      <div id="bouquetFinalNote" class="mt-2 pt-4 border-t border-[#d8c7b2] text-sm sm:text-[15px] text-[#3a3028] leading-relaxed whitespace-pre-line"></div>
+    </div>
+  </div>
+
+  <div id="letterModal" class="modal-backdrop" onclick="closeLetterModal()">
+    <div class="modal-panel paper-sheet max-w-xl w-full p-6 sm:p-9 relative max-h-[86vh] overflow-y-auto paper-scroll">
+      <div class="border-b border-[#dfd0bc] pb-4 mb-5">
+        <p class="text-[11px] uppercase tracking-[0.2em] text-[#9b6b43]">a letter for you</p>
+        <h3 id="letterModalTitle" class="font-serif-editorial text-2xl sm:text-3xl text-[#2b241f] mt-1"></h3>
+      </div>
+      <div id="letterModalBody" class="text-[14.5px] sm:text-[15.5px] text-[#2f2721] leading-[1.82] whitespace-pre-line"></div>
+    </div>
+  </div>
+
+  <div id="secretModal" class="modal-backdrop" onclick="handleSecretBackdropClick(event)">
+    <div class="modal-panel paper-sheet max-w-xl w-full p-6 sm:p-9 relative max-h-[88vh] overflow-y-auto paper-scroll" onclick="event.stopPropagation()">
+      <div id="secretLockView" class="text-center py-4">
+        <div class="w-12 h-12 rounded-full bg-[#f3e3d3] text-[#8f2d34] flex items-center justify-center mx-auto mb-3 text-lg">
+          🔒
+        </div>
+        <h3 class="font-serif-editorial text-2xl sm:text-3xl text-[#2b241f]">
+          (things i haven't said)
+        </h3>
+        <p class="text-xs sm:text-sm text-[#6e5d4f] mt-2">
+          hint: <span class="italic font-medium text-[#8f2d34]">nama kontak kamu di aku, hayolohhhhh</span>
+        </p>
+
+        <form onsubmit="submitSecretPassword(event)" class="mt-5 max-w-xs mx-auto">
+          <input
+            type="text"
+            id="secretPasswordInput"
+            placeholder="ketik passwordnya di sini..."
+            autocomplete="off"
+            class="w-full px-4 py-2.5 rounded-xl bg-white/90 border border-[#d6c3ad] text-center text-sm text-[#2b241f] focus:outline-none focus:border-[#9b6b43]"
+          />
+          <p id="secretErrorMsg" class="text-xs text-[#b91c1c] font-medium mt-2 min-h-[18px]"></p>
+          <button
+            type="submit"
+            class="mt-2 w-full py-2.5 rounded-xl bg-[#2b241f] text-[#fbf6ee] text-sm font-medium hover:bg-[#3f352e] transition"
+          >
+            buka amplop
+          </button>
+        </form>
+      </div>
+
+      <div id="secretUnlockedView" class="hidden" onclick="closeSecretModal()">
+        <div class="mb-4 px-4 py-2.5 rounded-xl bg-[#f7e6e4] border border-[#e6b8b5] text-center">
+          <p class="font-handwriting text-xl text-[#8f2d34]">
+            uhh, cinta aku yah???? hehe i love you more
+          </p>
+        </div>
+        <div class="border-b border-[#dfd0bc] pb-4 mb-5">
+          <p class="text-[11px] uppercase tracking-[0.2em] text-[#8f2d34]">secret letter</p>
+          <h3 class="font-serif-editorial text-2xl sm:text-3xl text-[#2b241f] mt-1">
+            (things i haven't said)
+          </h3>
+        </div>
+        <div id="secretLetterBody" class="text-[14.5px] sm:text-[15.5px] text-[#2f2721] leading-[1.82] whitespace-pre-line"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const REASONS = [
+      {
+        num: 1,
+        title: 'easy',
+        text: 'because being with you feels like the easiest thing in the world.',
+        flowerName: 'blush peony',
+        photo: 'foto1.jpg',
+        svg: `<svg viewBox="0 0 120 120"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1e293b"/><stop offset="100%" stop-color="#334155"/></linearGradient></defs><rect width="120" height="120" fill="url(#g1)"/><circle cx="92" cy="26" r="10" fill="#fde68a" opacity="0.8"/><path d="M18 96 Q60 72 102 96" stroke="#f5b971" stroke-width="2" fill="none" opacity="0.5"/><circle cx="48" cy="56" r="11" fill="#f8fafc"/><path d="M32 95 C32 76 64 76 64 95" fill="#94a3b8"/><circle cx="72" cy="60" r="10" fill="#fde68a"/><path d="M58 95 C58 78 86 78 86 95" fill="#e2e8f0"/></svg>`
+      },
+      {
+        num: 2,
+        title: 'sweeter',
+        text: 'because you make even my most ordinary days feel a little sweeter.',
+        flowerName: 'lavender tulip',
+        photo: 'foto2.jpg',
+        svg: `<svg viewBox="0 0 120 120"><rect width="120" height="120" fill="#231f32"/><circle cx="28" cy="28" r="2" fill="#fff"/><circle cx="88" cy="22" r="1.8" fill="#fff"/><circle cx="75" cy="40" r="1.5" fill="#fde68a"/><circle cx="46" cy="58" r="10.5" fill="#e2e8f0"/><path d="M31 96 C31 77 61 77 61 96" fill="#64748b"/><circle cx="69" cy="61" r="9.5" fill="#fed7aa"/><path d="M55 96 C55 79 83 79 83 96" fill="#cbd5e1"/><path d="M58 46 Q61 41 64 46 Q61 51 58 46" fill="#f43f5e"/></svg>`
+      },
+      {
+        num: 3,
+        title: 'silliest',
+        text: 'because i can be my silliest self and still feel loved.',
+        flowerName: 'cream garden rose',
+        photo: 'foto3.jpg',
+        svg: `<svg viewBox="0 0 120 120"><rect width="120" height="120" fill="#1b2631"/><circle cx="60" cy="60" r="42" fill="#f5b971" opacity="0.12"/><circle cx="47" cy="55" r="11" fill="#f1f5f9"/><path d="M30 96 C30 75 64 75 64 96" fill="#475569"/><circle cx="73" cy="59" r="10" fill="#fde68a"/><path d="M58 96 C58 78 88 78 88 96" fill="#f8fafc"/></svg>`
+      },
+      {
+        num: 4,
+        title: 'smile',
+        text: 'because you always find a way to make me smile.',
+        flowerName: 'chamomile daisy',
+        photo: 'foto4.jpg',
+        svg: `<svg viewBox="0 0 120 120"><rect width="120" height="120" fill="#26202c"/><path d="M20 35 Q60 15 100 35" stroke="#f5b971" stroke-width="1.5" fill="none" opacity="0.45"/><circle cx="49" cy="57" r="10.5" fill="#e2e8f0"/><path d="M33 96 C33 77 65 77 65 96" fill="#334155"/><circle cx="71" cy="60" r="9.5" fill="#fecdd3"/><path d="M57 96 C57 79 85 79 85 96" fill="#e2e8f0"/></svg>`
+      },
+      {
+        num: 5,
+        title: 'little things',
+        text: 'because i love all the little things that make you, you.',
+        flowerName: 'sky bluebell',
+        photo: 'foto5.jpg',
+        svg: `<svg viewBox="0 0 120 120"><rect width="120" height="120" fill="#18222f"/><circle cx="90" cy="30" r="12" fill="#f5b971" opacity="0.22"/><circle cx="46" cy="58" r="10.5" fill="#f8fafc"/><path d="M30 96 C30 77 62 77 62 96" fill="#64748b"/><circle cx="70" cy="60" r="10" fill="#fde68a"/><path d="M56 96 C56 78 84 78 84 96" fill="#cbd5e1"/></svg>`
+      },
+      {
+        num: 6,
+        title: 'lucky',
+        text: 'because you make me feel lucky in the simplest ways.',
+        flowerName: 'golden buttercup',
+        photo: 'foto6.jpg',
+        svg: `<svg viewBox="0 0 120 120"><rect width="120" height="120" fill="#241e29"/><circle cx="30" cy="26" r="9" fill="#fde68a" opacity="0.7"/><circle cx="50" cy="56" r="11" fill="#e2e8f0"/><path d="M34 96 C34 76 66 76 66 96" fill="#475569"/><circle cx="73" cy="60" r="9.5" fill="#fed7aa"/><path d="M59 96 C59 79 87 79 87 96" fill="#f1f5f9"/></svg>`
+      },
+      {
+        num: 7,
+        title: 'stories',
+        text: "because i want to hear all your stories, even the ones i've heard a hundred times.",
+        flowerName: 'dusty ranunculus',
+        photo: 'foto7.jpg',
+        svg: `<svg viewBox="0 0 120 120"><rect width="120" height="120" fill="#1b2432"/><circle cx="60" cy="30" r="2.2" fill="#fde68a"/><circle cx="47" cy="57" r="10.5" fill="#f1f5f9"/><path d="M31 96 C31 77 63 77 63 96" fill="#334155"/><circle cx="71" cy="60" r="10" fill="#fecdd3"/><path d="M56 96 C56 78 86 78 86 96" fill="#e2e8f0"/></svg>`
+      },
+      {
+        num: 8,
+        title: 'my world',
+        text: "because there's no one else i'd rather share my little world with.",
+        flowerName: "baby's breath",
+        photo: 'foto8.jpg',
+        svg: `<svg viewBox="0 0 120 120"><rect width="120" height="120" fill="#221d2b"/><circle cx="85" cy="25" r="11" fill="#f5b971" opacity="0.25"/><circle cx="48" cy="56" r="10.5" fill="#e2e8f0"/><path d="M32 96 C32 76 64 76 64 96" fill="#64748b"/><circle cx="72" cy="59" r="9.5" fill="#fde68a"/><path d="M58 96 C58 78 86 78 86 96" fill="#f8fafc"/></svg>`
+      },
+      {
+        num: 9,
+        title: 'excited',
+        text: "because i still get excited about all the things we haven't done together.",
+        flowerName: 'peach carnation',
+        photo: 'foto9.jpg',
+        svg: `<svg viewBox="0 0 120 120"><rect width="120" height="120" fill="#19232e"/><path d="M18 82 Q60 66 102 82" stroke="#f5b971" stroke-width="1.5" fill="none" opacity="0.4"/><circle cx="47" cy="57" r="11" fill="#f8fafc"/><path d="M31 96 C31 76 63 76 63 96" fill="#475569"/><circle cx="71" cy="60" r="10" fill="#fed7aa"/><path d="M57 96 C57 78 85 78 85 96" fill="#e2e8f0"/></svg>`
+      },
+      {
+        num: 10,
+        title: 'choose you',
+        text: "because if i had to choose all over again, i'd still choose you, evan.",
+        flowerName: 'crimson camellia',
+        photo: 'foto10.jpg',
+        svg: `<svg viewBox="0 0 120 120"><rect width="120" height="120" fill="#291c26"/><circle cx="60" cy="54" r="36" fill="#f43f5e" opacity="0.14"/><circle cx="48" cy="57" r="11" fill="#f8fafc"/><path d="M32 96 C32 76 64 76 64 96" fill="#334155"/><circle cx="72" cy="59" r="10" fill="#fecdd3"/><path d="M58 96 C58 78 86 78 86 96" fill="#f1f5f9"/><path d="M57 38 Q60 33 63 38 Q60 43 57 38" fill="#fb7185"/></svg>`
+      }
+    ];
+
+    const BOUQUET_FINAL_MESSAGE = `if i could gather every little reason, every laugh, every quiet moment, and every version of us into one place, i think it would still never be enough to explain how much i love choosing you. so here's ten, out of a thousand more.
+
+always, in every little way. ♡`;
+
+    const LETTERS = {
+      longDay: {
+        title: 'open when you had a long day.',
+        body: `hi, Radcliffe Evan. how was your day? i hope you got through it alright. aku tau kamu punya buanykkak hal di luar apa yang biasa kita ceritakan satu sama lain, dan mungkin ada beberapa hal yang harus kamu hadapi sendiri (gamau cerita ke aku tuh hehe) hum... i just hope you don't forget to check on yourself along the way. jangan terlalu sibuk ngurus semuanya sampai lupa istirahat pls kamu butuh istirahat... you don't have to be okay, productive, or have everything figured out every single day. sometimes, you're just tired, and that's reason enough to take a break. (anjay sok bijak gitu aku coy)
+
+aku ga mau ya kalau kamu harus selalu menganggap setiap harimu berjalan baik-baik saja... karena ya ada kalanya sesuatu tuh ga sesuai rencana, ada hal yang bikin kesal, atau mungkin ada tuh hari dimana kamu sendiri ga punya banyak energi untuk melakukan apa pun. and i hope you let yourself feel those things without being too hard on yourself. kamu punya kehidupan yang perlu dinikmati juga tauuu, bukan cuma hal-hal yang harus diselesaikan. so, take your time. have your favorite food, listen to your favorite songs, or just do whatever makes you feel a little better, okay?
+
+i wish i could remind you of this whenever you need it, but for now, let this little letter do the job awikwok. jujur aku senang bisa kenal kamu tuh, termasuk bagian-bagian dari dirimu yang mungkin ga selalu kamu tunjukkin. and i hope you never feel like you have to be a certain version of yourself around me. you can just be evan, with all your good days, bad days, random thoughts, and everything in between. now, get some rest, okay? we'll talk about the rest of the world tomorrow.
+
+with love, 
+Hanarya Nadiva.`
+      },
+      whyLove: {
+        title: 'open when you want to know why i love you.',
+        body: `hi, Radcliffe Evan. kamu mau tau gaa whyy i love you? humm, kayaknya selama ini kurang keliatan ga sih aku cinta kamu HAHAHA (maaf ya sy gengsi)... huh honestly, sometimes aku juga bingung harus mulai menjelaskan dari mana ke mana nih... karena tuh ga cuma ada satu or dua alasan yang bisa aku sebutin ada banyak hal kecil about you yang mungkin buat kamu biasa aja tuh... tapi ya bagi aku itu jadi sesuatu yang aku ingat. dari cara kamu ngomong, cara kamu menanggapi sesuatu, hal-hal random yang kamu ceritain, sampai sisi dirimu yang mungkin ga selalu kamu tunjukkin ke orang lain? yeah i guess, that's part of getting to know someone, right?
+
+tapi aku mau kamu tau kalau aku tuh ga sayang sama kamu cuma karena hal-hal manis yang kamu kasih ke aku (meski jujur kamu tuh sweetest man banget hiks ily wlek)... and yeah you're a whole person. kamu punya kehidupan sendiri, pemikiran sendiri, hal-hal yang kamu suka, hal yang bikin kamu kesal, bahkan mungkin kebiasaan yang kadang bikin aku tensinya tinggi (kamu nyebelin sering bikin aku berapi-api huh hah tapi aku cayank) and i love that i get to know those parts of you too. kamu ga harus selalu lucu, selalu baik-baik aja, atau selalu punya sesuatu untuk dikasih supaya aku tetap punya alasan untuk sayang kamu. you can just be yourself. ga perlu jadi versi yang menurutmu paling pantas untuk disayangi.
+
+so, why do i love you ya? maybe karena aku suka aja kenal kamu deh, van. suka punya kesempatan untuk tau lebih banyak tentang seseorang yang sebelumnya cuma orang asing di dunia yang luas ini. and i'm happy that somehow, our paths crossed. aku ga tau akan ada berapa banyak hal yang masih harus kita kenali dari satu sama lain, but i'm looking forward to it. semoga kita bisa terus belajar memahami, ga harus buru-buru dan ga harus sempurna hehe... udah ah, malu sendiri aku nulis beginian ancis. tapi kalau masih kurang jelas, jawabannya tetap sama: i love you, Radcliffe Evan. tuh, puas? awikwok.
+
+with love,  
+Hanarya Nadiva.`
+      },
+      cantSleep: {
+        title: "open when you can't sleep.",
+        body: `hi, Radcliffe Evan. masih bangun aja nih kamu? it's late lho... jam segini tuh harusnya kamu udah tidur, bukan malah sibuk menatap langit-langit kamar sambil mikirin aku (eak ala ala novel gitu HAHAHA) but well, i know sleep doesn't always come that easily. sometimes badan udah capek, mata udah berat, tapi pikiran malah ke mana-mana. ada aja yang tiba-tiba kepikiran, hal yang belum kelarr, kejadian hari ini, atau bahkan sesuatu yang sebenernya tuh ga penting-penting amat kan... tapi ya malah muter terus di kepala. do you know that feeling? kalau iya, sini, duduk dulu. let's slow things down a little.
+
+aku ga tau apa yang lagi kamu pikirkan malam ini, and you don't have to tell me if you don't feel like sharing. mungkin kamu cuma belum ngantuk, mungkin ada sesuatu yang mengganggu pikiranmu, atau mungkin memang lagi pengen punya waktu sendiri kali ya... whatever it is, i hope you don't make yourself feel worse by forcing everything to be figured out tonight. ga semua hal harus punya jawaban sekarang, van. some things can wait until tomorrow myb... kamu boleh istirahat tanpa harus menyelesaikan semuanya dulu. take a deep breath, put your phone down for a bit (iya, termasuk berhenti baca ini kalau udah ngantuk WKWK), and give yourself a chance to rest.
+
+and if i could, i'd probably stay up a little longer just to keep you company, ngobrolin hal-hal random sampai salah satu dari kita mulai ngomong ga jelas karena ngantuk asekuy... but for now, this letter can keep you company for a while. i hope tonight feels a little lighter, and tomorrow treats you more kindly. tidur yang nyenyak ya. jangan begadang terus, nanti aku omelin lagi wlek. goodnight, my favorite. see you when the sun comes up.
+
+with love,  
+Hanarya Nadiva.`
+      },
+      unappreciated: {
+        title: 'open when you feel unappreciated.',
+        body: `hi, Radcliffe Evan. hoi sini dulu, duduk (mayah n murka) siapa nih yang bikin kamu merasa kurang dihargai? atau jangan-jangan kamu lagi merasa semua hal yang kamu lakuin tuh ga ada yang liat, ya? i don't know what happened today, but i hope you don't let one person's treatment make you question your own worth (aku akan mayah becal) sometimes people don't notice the effort we put into things, sometimes they take things for granted, and sometimes we give so much of ourselves without getting the same energy back. and yeah, that can be tiring. boleh kecewa, boleh kesal, boleh merasa sedih juga. ga harus pura-pura biasa aja kok kalau memang ada sesuatu yang menyakitkan hiks...
+
+tapi ya van, please don't measure yourself only by how other people treat you. kamu tetap punya nilai, bahkan ketika usaha kamu ga dilihat, ketika keberadaanmu ga disadari, atau ketika orang lain gagal mengapresiasi hal-hal yang sudah kamu lakukan. aku harap kamu juga ga lupa menghargai dirimu sendiri. give yourself some credit, okay? kamu udah menjalani banyak hal dengan caramu sendiri, dan mungkin ga semuanya bisa dilihat orang lain. you don't have to keep proving yourself just to deserve appreciation. istirahat dulu kalau capek, berhenti sebentar kalau memang perlu. dunia ga akan runtuh cuma karena kamu memilih untuk ga selalu mengusahakan semuanya. (anjay kenapa sih aku cringe, kayak serius amat gitu)
+
+and one more thing, i hope you know that you don't have to be useful, helpful, or constantly giving something to be appreciated. you're allowed to exist without having to earn your place in someone's life. aku mungkin ga selalu tau apa yang lagi kamu hadapi, dan mungkin ada banyak hal yang belum sempat kamu ceritakan juga ya. but i hope you never feel like your efforts are meaningless just because someone failed to see them. i'm glad you're here, van. not because of everything you do, but simply because you're you (eak baper ga? zuzur sy salting sendiri) now, come on, jangan terlalu keras sama diri sendiri ya. nanti aku marahin beneran. wlek.
+
+with love,  
+Hanarya Nadiva.`
+      },
+      secret: {
+        body: `Dear, Radcliffe Evan.
+
+well, look who's finally here! WKWKWK. pasti udah buka dan baca semua amplop kan??? hayo... coba baca titlenya, itu dibuka kapan... huff gapapa deh, itu pasti karena kamu cinta aku jadi langsung dibuka semua wleowleowleo...
+
+anyway, since you're already here, i guess this is the part where i get to tell you a few things that mungkin selama ini belum sempat aku sampaikan. sebenernya aku agak bingung sih mau mulai dari mana, karena ada banyak hal yang pengen aku sampaikan, tapi mikir njir bingung menyusun kata-kata WKWK.
+
+first of all, thank you. thank you for being here, for letting me know you, and for all the little things you've shared with me. thank you for your time, your stories, your attention, and even the random things that mungkin menurut kamu ga terlalu penting untuk diceritakan. aku menghargai itu semua mua muaaaa. mungkin aku ga selalu punya cara yang baik buat menunjukkan betapa aku menghargai kehadiran kamu (asekk alay ga sih hahaha), tapi please know that i do. aku senang bisa mengenal kamu lebih jauh dari sekadar nama, bisa tau sedikit demi sedikit tentang apa yang kamu suka, apa yang kamu pikirkan, hal-hal yang bikin kamu ketawa, sampai sisi kamu yang mungkin ga banyak orang tau. and i'm grateful for that. rasanya menyenangkan bisa mengenal seseorang yang punya begitu banyak hal menarik untuk dikenali. (cieee saltink ga???)
+
+then, i'm sorry too. maaf kalau terkadang aku terlalu banyak bercandanya sampai mungkin ada sesuatu yang seharusnya aku tanggapi dengan lebih serius. maaf kalau ada kata-kataku yang kurang tepat, sikapku yang mungkin bikin kamu bingung, atau saat aku belum bisa memahami sesuatu dari sudut pandangmu. i know i'm not always the easiest person to deal with. kadang bisa banyak tingkah, kadang gengsi HAHAHA. but i never want my little habits to make you feel like your feelings don't matter. kamu juga punya perasaan, punya batas, dan punya hal-hal yang mungkin ga selalu mudah untuk dijelaskan. i'm sorry for the times i might have overlooked that. aku juga masih belajar huhu. belajar untuk lebih memahami, lebih mendengarkan, dan ga selalu melihat sesuatu hanya dari sudut pandangku sendiri sih... so just let me know kalau aku bikin kamu kerepotan yam
+
+and i wish you so many good things, Evan. semoga ada banyak hal baik yang datang menghampirimu, semoga apa pun yang sedang kamu usahakan menemukan jalannya, dan semoga kamu selalu punya alasan untuk menikmati hari-harimu. i hope you get to see more places, try more things, meet wonderful people, and collect stories that you'll be happy to remember someday. jangan lupa menikmati hidup di sela-sela kesibukanmu, ya??? there's so much more to experience outside the things you have to get done. and wherever life takes you, i hope you never lose the things that make you who you are.
+
+lastly, thank you for being Evan. bukan karena kamu sudah melakukan sesuatu yang luar biasa, bukan juga karena kamu selalu punya sesuatu untuk diberikan. just thank you for being yourself. aku senang bisa kenal kamu, and i hope you know that. kalau suatu hari kamu membaca surat ini lagi, semoga kamu ingat bahwa pernah ada seseorang yang berisik, bawel tapi merasa bersyukur karena bisa mengenalmu, adalah aku. (HAHAHA TERLALU DIPUITISASI) 
+
+and one more thing, thank you for loving me this sweetly, van. thank you for making me feel loved in your own little ways, for being patient with all my apa ya ke gajelasan itu lah, and for giving me so many reasons to smile. aku mungkin ga selalu bisa menjelaskan dengan baik betapa senangnya aku menerima semua itu, tapi sungguh, i appreciate every bit of it. rasanya menyenangkan bisa disayangi dengan cara yang semanis ini. (duh, malu lagi. tapi kan ini secret letter, jadi harus jujur WKWKWK)
+
+udah ah, cukup. malu banget sumpah... i love you, Radcliffe Evan. please take care of yourself, eat well, get enough rest, and don't forget to be happy. you deserve good things, too.
+
+with all my love,  
+Hanarya Nadiva.`
+      }
+    };
+
+    const collectedFlowers = new Set();
+    let justCompletedTenth = false;
+    let secretUnlocked = false;
+    let currentTrack = 1;
+    let musicStarted = false;
+
+    const audio1 = document.getElementById('audioTrack1');
+    const audio2 = document.getElementById('audioTrack2');
+
+    function startTrack1() {
+      if (musicStarted) return;
+      musicStarted = true;
+      audio1.volume = 0.75;
+      audio1.play().catch(() => {
+        musicStarted = false;
+      });
+    }
+
+    function switchToTrack2() {
+      if (currentTrack === 2) return;
+      currentTrack = 2;
+      musicStarted = true;
+      audio1.pause();
+      audio2.currentTime = 0;
+      audio2.volume = 0.8;
+      audio2.play().catch(() => {});
+    }
+
+    ['pointerdown', 'keydown', 'touchstart'].forEach(evt => {
+      window.addEventListener(evt, () => {
+        if (currentTrack === 1) startTrack1();
+      }, { passive: true });
+    });
+
+    function initStarfield() {
+      const container = document.getElementById('starfield');
+      for (let i = 0; i < 42; i++) {
+        const star = document.createElement('div');
+        star.className = 'star';
+        const size = (Math.random() * 2.2 + 1).toFixed(1);
+        star.style.width = `${size}px`;
+        star.style.height = `${size}px`;
+        star.style.left = `${(Math.random() * 100).toFixed(2)}%`;
+        star.style.top = `${(Math.random() * 100).toFixed(2)}%`;
+        star.style.setProperty('--dur', `${(Math.random() * 3.5 + 2.5).toFixed(1)}s`);
+        star.style.animationDelay = `${(Math.random() * 3).toFixed(1)}s`;
+        container.appendChild(star);
+      }
+    }
+
+    function getFlowerHeadSvg(num, cx, cy, scale = 1) {
+      const t = `translate(${cx}, ${cy}) scale(${scale})`;
+      switch (num) {
+        case 1:
+          return `<g transform="${t}">
+            <circle r="19" fill="#f7a8b8"/>
+            <circle cx="-7" cy="-5" r="12" fill="#fbb6ce"/>
+            <circle cx="8" cy="-4" r="12" fill="#f687b3"/>
+            <circle cx="-5" cy="7" r="11" fill="#f687b3"/>
+            <circle cx="7" cy="6" r="11" fill="#fbb6ce"/>
+            <circle r="7" fill="#fce7f3"/>
+            <circle r="3" fill="#f59e0b"/>
+          </g>`;
+        case 2:
+          return `<g transform="${t}">
+            <path d="M-12 6 C-14 -10 -6 -18 0 -18 C6 -18 14 -10 12 6 C9 14 -9 14 -12 6 Z" fill="#c084fc"/>
+            <path d="M-6 8 C-7 -8 0 -17 0 -17 C0 -17 7 -8 6 8 Z" fill="#d8b4fe"/>
+            <path d="M-12 2 Q0 10 12 2" fill="none" stroke="#a855f7" stroke-width="1.5"/>
+          </g>`;
+        case 3:
+          return `<g transform="${t}">
+            <circle r="17" fill="#fde68a"/>
+            <circle cx="-4" cy="-3" r="11" fill="#fef3c7"/>
+            <circle cx="5" cy="3" r="10" fill="#fcd34d"/>
+            <path d="M-6 -2 A6 6 0 1 1 5 4 A4 4 0 1 1 -3 -3" fill="none" stroke="#d97706" stroke-width="1.8" stroke-linecap="round"/>
+          </g>`;
+        case 4:
+          return `<g transform="${t}">
+            ${Array.from({ length: 10 }, (_, i) =>
+              `<ellipse cx="0" cy="-12" rx="3.4" ry="8" fill="#ffffff" transform="rotate(${i * 36})"/>`
+            ).join('')}
+            <circle r="6" fill="#f59e0b"/>
+            <circle cx="-1.5" cy="-1.5" r="2" fill="#fef08a"/>
+          </g>`;
+        case 5:
+          return `<g transform="${t}">
+            <path d="M-13 8 C-11 -9 -5 -16 0 -16 C5 -16 11 -9 13 8 C8 5 4 9 0 6 C-4 9 -8 5 -13 8 Z" fill="#7dd3fc"/>
+            <path d="M-7 7 C-5 -6 0 -14 0 -14 C0 -14 5 -6 7 7 Z" fill="#bae6fd"/>
+            <circle cx="0" cy="8" r="2.5" fill="#fde047"/>
+          </g>`;
+        case 6:
+          return `<g transform="${t}">
+            ${Array.from({ length: 6 }, (_, i) =>
+              `<circle cx="0" cy="-8" r="8" fill="#facc15" transform="rotate(${i * 60})"/>`
+            ).join('')}
+            <circle r="7" fill="#eab308"/>
+            <circle r="3.5" fill="#fef9c3"/>
+          </g>`;
+        case 7:
+          return `<g transform="${t}">
+            <circle r="17" fill="#fda4af"/>
+            <circle r="13" fill="#fecdd3"/>
+            <circle r="9" fill="#fb7185"/>
+            <circle r="5" fill="#ffe4e6"/>
+            <circle r="2.2" fill="#be123c"/>
+          </g>`;
+        case 8:
+          return `<g transform="${t}">
+            <path d="M0 14 L-10 -6 M0 14 L10 -8 M0 14 L0 -14" stroke="#65a30d" stroke-width="1.8" stroke-linecap="round"/>
+            <circle cx="-10" cy="-7" r="4.2" fill="#ffffff"/>
+            <circle cx="10" cy="-9" r="4.2" fill="#ffffff"/>
+            <circle cx="0" cy="-14" r="4.6" fill="#ffffff"/>
+            <circle cx="-4" cy="-3" r="3.5" fill="#fef9c3"/>
+            <circle cx="5" cy="-2" r="3.5" fill="#fef9c3"/>
+          </g>`;
+        case 9:
+          return `<g transform="${t}">
+            <circle r="17" fill="#fdba74"/>
+            <path d="M-14 0 Q-10 -14 0 -14 Q10 -14 14 0 Q10 12 0 12 Q-10 12 -14 0 Z" fill="#fed7aa"/>
+            <circle r="8" fill="#fb923c"/>
+            <circle r="4" fill="#ffedd5"/>
+          </g>`;
+        case 10:
+        default:
+          return `<g transform="${t}">
+            ${Array.from({ length: 8 }, (_, i) =>
+              `<ellipse cx="0" cy="-10" rx="6.5" ry="10" fill="#e11d48" transform="rotate(${i * 45})"/>`
+            ).join('')}
+            <circle r="9" fill="#fb7185"/>
+            <circle r="4.5" fill="#fde047"/>
+          </g>`;
+      }
+    }
+
+    function renderSingleStemSvg(num) {
+      const svg = document.getElementById('singleStemSvg');
+      svg.innerHTML = `
+        <defs>
+          <linearGradient id="stemGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#4d7c0f"/>
+            <stop offset="100%" stop-color="#365314"/>
+          </linearGradient>
+        </defs>
+        <path d="M80 205 Q76 135 80 72" stroke="url(#stemGrad)" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+        <path d="M78 148 C54 138 46 122 58 114 C68 108 77 128 78 148 Z" fill="#65a30d"/>
+        <path d="M80 126 C104 116 114 100 102 92 C92 86 81 106 80 126 Z" fill="#4d7c0f"/>
+        ${getFlowerHeadSvg(num, 80, 66, 1.85)}
+      `;
+    }
+
+    const FLOWER_POSITIONS = {
+      1:  { x: 74,  y: 92,  s: 0.92 },
+      2:  { x: 146, y: 92,  s: 0.92 },
+      3:  { x: 96,  y: 72,  s: 0.96 },
+      4:  { x: 126, y: 74,  s: 0.94 },
+      5:  { x: 64,  y: 114, s: 0.88 },
+      6:  { x: 156, y: 114, s: 0.88 },
+      7:  { x: 86,  y: 112, s: 0.95 },
+      8:  { x: 135, y: 112, s: 0.95 },
+      9:  { x: 110, y: 95,  s: 1.00 },
+      10: { x: 110, y: 118, s: 1.05 }
+    };
+
+    function buildBouquetMarkup() {
+      const sorted = Array.from(collectedFlowers).sort((a, b) => a - b);
+
+      const foliage = `
+        <path d="M110 155 C72 135 52 104 68 88 C82 76 100 118 110 155 Z" fill="#4d7c0f" opacity="0.9"/>
+        <path d="M110 155 C148 135 168 104 152 88 C138 76 120 118 110 155 Z" fill="#3f6212" opacity="0.9"/>
+        <path d="M110 150 C92 110 96 64 110 60 C124 64 128 110 110 150 Z" fill="#65a30d" opacity="0.85"/>
+      `;
+
+      const stemsAndBlooms = sorted.map(num => {
+        const pos = FLOWER_POSITIONS[num];
+        return `
+          <path d="M110 185 Q${(110 + pos.x) / 2} 145 ${pos.x} ${pos.y}" stroke="#4d7c0f" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+          ${getFlowerHeadSvg(num, pos.x, pos.y, pos.s)}
+        `;
+      }).join('');
+
+      const emptyHint = sorted.length === 0
+        ? `<circle cx="110" cy="112" r="22" fill="none" stroke="#f5b971" stroke-dasharray="4 4" opacity="0.45"/>`
+        : '';
+
+      return `
+        <defs>
+          <linearGradient id="kraftBack" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#c9a276"/>
+            <stop offset="100%" stop-color="#9c7349"/>
+          </linearGradient>
+          <linearGradient id="kraftFrontLeft" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#e3c39d"/>
+            <stop offset="100%" stop-color="#b88b5c"/>
+          </linearGradient>
+          <linearGradient id="kraftFrontRight" x1="1" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#d8b48a"/>
+            <stop offset="100%" stop-color="#a87b4e"/>
+          </linearGradient>
+        </defs>
+
+        <polygon points="54,114 110,68 166,114 126,232 94,232" fill="url(#kraftBack)"/>
+
+        ${sorted.length > 0 ? foliage : ''}
+        ${stemsAndBlooms}
+        ${emptyHint}
+
+        <polygon points="54,114 116,154 126,232 94,232" fill="url(#kraftFrontLeft)"/>
+        <polygon points="166,114 104,154 94,232 126,232" fill="url(#kraftFrontRight)" opacity="0.95"/>
+
+        <path d="M94 176 Q110 183 126 176 L124 185 Q110 191 96 185 Z" fill="#be123c"/>
+        <path d="M110 181 C95 170 84 177 92 187 C99 193 107 186 110 181 Z" fill="#e11d48"/>
+        <path d="M110 181 C125 170 136 177 128 187 C121 193 113 186 110 181 Z" fill="#e11d48"/>
+        <path d="M107 183 L97 210 L104 208 L110 185 Z" fill="#be123c"/>
+        <path d="M113 183 L123 210 L116 208 L110 185 Z" fill="#be123c"/>
+        <circle cx="110" cy="181" r="4.2" fill="#fda4af"/>
+      `;
+    }
+
+    function updateBouquetVisuals(animateCorner = false) {
+      const markup = buildBouquetMarkup();
+      document.getElementById('cornerBouquetSvg').innerHTML = markup;
+      document.getElementById('fullBouquetSvg').innerHTML = markup;
+      document.getElementById('bouquetCounter').textContent = `${collectedFlowers.size} / 10`;
+
+      if (animateCorner) {
+        const btn = document.getElementById('cornerBouquetBtn');
+        btn.classList.remove('bouquet-pop');
+        void btn.offsetWidth;
+        btn.classList.add('bouquet-pop');
+      }
+    }
+
+    function renderPolaroids() {
+      const grid = document.getElementById('polaroidGrid');
+      grid.innerHTML = '';
+
+      REASONS.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'polaroid-card';
+        card.id = `polaroid-${item.num}`;
+
+        const photoContainer = document.createElement('div');
+        photoContainer.className = 'polaroid-photo';
+
+        if (item.photo && item.photo.trim() !== '') {
+          const img = document.createElement('img');
+          img.src = item.photo.trim();
+          img.alt = `memory ${item.num}`;
+          img.onerror = () => {
+            photoContainer.innerHTML = item.svg;
+          };
+          photoContainer.appendChild(img);
+        } else {
+          photoContainer.innerHTML = item.svg;
+        }
+
+        const badge = document.createElement('div');
+        badge.className = 'polaroid-badge';
+        badge.textContent = '✿';
+
+        const caption = document.createElement('p');
+        caption.className = 'font-handwriting text-center text-xs sm:text-base text-[#3b3028] mt-1 sm:mt-1.5 leading-none truncate';
+        caption.textContent = `#${item.num} • ${item.title}`;
+
+        card.appendChild(photoContainer);
+        card.appendChild(badge);
+        card.appendChild(caption);
+
+        card.addEventListener('click', () => handlePolaroidTap(item));
+        grid.appendChild(card);
+      });
+    }
+
+    function handlePolaroidTap(item) {
+      startTrack1();
+
+      const wasBelowTen = collectedFlowers.size < 10;
+      const isNew = !collectedFlowers.has(item.num);
+      collectedFlowers.add(item.num);
+
+      const card = document.getElementById(`polaroid-${item.num}`);
+      if (card) card.classList.add('collected');
+
+      updateBouquetVisuals(isNew);
+
+      if (wasBelowTen && collectedFlowers.size === 10) {
+        justCompletedTenth = true;
+      }
+
+      document.getElementById('singleFlowerBadge').textContent = `reason #${String(item.num).padStart(2, '0')}`;
+      document.getElementById('singleFlowerName').textContent = `~ ${item.flowerName} ~`;
+      document.getElementById('singleReasonText').textContent = item.text;
+      renderSingleStemSvg(item.num);
+
+      document.getElementById('singleFlowerModal').classList.add('active');
+    }
+
+    function closeSingleFlowerModal() {
+      document.getElementById('singleFlowerModal').classList.remove('active');
+      if (justCompletedTenth) {
+        justCompletedTenth = false;
+        setTimeout(() => {
+          openBouquetModal();
+        }, 220);
+      }
+    }
+
+    function openBouquetModal() {
+      startTrack1();
+      const count = collectedFlowers.size;
+      const subtitle = document.getElementById('bouquetModalSubtitle');
+      const noteEl = document.getElementById('bouquetFinalNote');
+
+      if (count === 10) {
+        subtitle.textContent = 'complete bouquet • 10 / 10 blooms';
+        noteEl.textContent = BOUQUET_FINAL_MESSAGE;
+        noteEl.classList.remove('italic', 'text-[#7c6a5a]');
+      } else {
+        subtitle.textContent = `your bouquet • ${count} / 10 blooms`;
+        noteEl.textContent = `you have gathered ${count} out of 10 flowers so far. tap the remaining polaroids to complete your bouquet.`;
+        noteEl.classList.add('italic', 'text-[#7c6a5a]');
+      }
+
+      updateBouquetVisuals(false);
+      document.getElementById('bouquetModal').classList.add('active');
+    }
+
+    function closeBouquetModal() {
+      document.getElementById('bouquetModal').classList.remove('active');
+    }
+
+    function openLetterModal(key, cardEl) {
+      startTrack1();
+      if (cardEl) {
+        cardEl.classList.add('is-opening');
+        setTimeout(() => cardEl.classList.remove('is-opening'), 600);
+      }
+
+      const data = LETTERS[key];
+      if (!data) return;
+
+      document.getElementById('letterModalTitle').textContent = data.title;
+      document.getElementById('letterModalBody').textContent = data.body;
+      document.getElementById('letterModal').classList.add('active');
+    }
+
+    function closeLetterModal() {
+      document.getElementById('letterModal').classList.remove('active');
+    }
+
+    function openSecretModal(cardEl) {
+      startTrack1();
+      if (cardEl) {
+        cardEl.classList.add('is-opening');
+        setTimeout(() => cardEl.classList.remove('is-opening'), 600);
+      }
+
+      document.getElementById('secretErrorMsg').textContent = '';
+
+      if (secretUnlocked) {
+        document.getElementById('secretLockView').classList.add('hidden');
+        document.getElementById('secretUnlockedView').classList.remove('hidden');
+      } else {
+        document.getElementById('secretLockView').classList.remove('hidden');
+        document.getElementById('secretUnlockedView').classList.add('hidden');
+        setTimeout(() => {
+          document.getElementById('secretPasswordInput').focus();
+        }, 150);
+      }
+
+      document.getElementById('secretModal').classList.add('active');
+    }
+
+    function submitSecretPassword(e) {
+      e.preventDefault();
+      const input = document.getElementById('secretPasswordInput');
+      const val = input.value.trim().toLowerCase();
+
+      if (val === 'pacar kandung') {
+        secretUnlocked = true;
+        document.getElementById('secretStatusTag').textContent = 'unlocked ♡';
+        document.getElementById('secretLetterBody').textContent = LETTERS.secret.body;
+        document.getElementById('secretLockView').classList.add('hidden');
+        document.getElementById('secretUnlockedView').classList.remove('hidden');
+        switchToTrack2();
+      } else {
+        document.getElementById('secretErrorMsg').textContent = 'woops salah ya? sini cium';
+        input.select();
+      }
+    }
+
+    function closeSecretModal() {
+      document.getElementById('secretModal').classList.remove('active');
+    }
+
+    function handleSecretBackdropClick(e) {
+      if (e.target.id === 'secretModal') {
+        closeSecretModal();
+      }
+    }
+
+    initStarfield();
+    renderPolaroids();
+    updateBouquetVisuals(false);
+  </script>
+</body>
+</html>
